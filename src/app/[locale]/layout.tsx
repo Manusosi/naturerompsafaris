@@ -3,6 +3,7 @@ export { generateMetadata, generateViewport } from '@/components/layout/site-doc
 import { notFound } from 'next/navigation';
 
 import { PublicShell } from '@/components/public/public-shell';
+import { ClarityScript } from '@/components/public/clarity-script';
 import { SiteAnalytics } from '@/components/public/site-analytics';
 import { TawkChat } from '@/components/public/tawk-chat';
 import { isPublicLocale, PUBLIC_LOCALES } from '@/lib/i18n';
@@ -29,7 +30,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const settings = await getPublicSiteSettings();
 
   return (
-    <SiteDocument locale={locale}>
+    <SiteDocument locale={locale} head={<ClarityScript />}>
       <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildTravelAgencyJsonLd()) }}

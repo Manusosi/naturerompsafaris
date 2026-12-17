@@ -6,8 +6,16 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 import { BRAND_FAVICON_PATH } from '@/config/brand';
+import { CONSENT_KEY } from '@/lib/public/cookie-consent';
 
-const CONSENT_KEY = 'nature-romp-cookie-consent';
+declare global {
+  interface Window {
+    clarity?: (
+      command: 'consentv2',
+      options: { ad_Storage: 'denied'; analytics_Storage: 'granted' | 'denied' }
+    ) => void;
+  }
+}
 
 type CookieConsentProps = {
   locale: string;
@@ -30,6 +38,10 @@ export function CookieConsent({ locale }: CookieConsentProps) {
   }, []);
 
   function saveConsent(value: 'accepted' | 'declined') {
+    window.clarity?.('consentv2', {
+      ad_Storage: 'denied',
+      analytics_Storage: value === 'accepted' ? 'granted' : 'denied'
+    });
     window.localStorage.setItem(CONSENT_KEY, value);
     setVisible(false);
   }

@@ -61,13 +61,18 @@ const THEME_PROVIDER_PROPS = {
 
 export default function SiteDocument({
   children,
+  head,
   locale = 'en'
 }: {
   children: React.ReactNode;
+  head?: React.ReactNode;
   locale?: string;
 }) {
   return (
     <html lang={locale} suppressHydrationWarning data-theme={DEFAULT_THEME}>
+      {/* App Router root document. The Pages Router's next/head cannot render this tag. */}
+      {/* oxlint-disable-next-line next/no-head-element */}
+      <head>{head}</head>
       <body
         className={cn(
           'bg-background overflow-x-clip overscroll-none font-sans antialiased',
